@@ -80,13 +80,25 @@ Both mods control the game speed. Keep bullet time switched off while you use th
 
 Some antivirus programs flag `.asi` files because they are DLLs loaded into a game. That is how most game fixes work.
 
+## Building Bullet Time
+
+You need clang, lld and the LLVM tools. On Linux or WSL (Ubuntu/Debian):
+
+```
+sudo apt install clang lld llvm
+sh src/build.sh
+```
+
+The output is `src/GTAIV.BulletTime.asi`. It needs no C runtime and only imports from `kernel32.dll` and `user32.dll`.
+
+The kill cam needs no building. CLEO Redux runs the `.js` file as it is.
+
 ## Repository layout
 
 - `download/` - ready-to-use zips for players
 - `plugins/` - the mod files in the same layout as the game folder
+- `src/` - Bullet Time source (one C++ file), import lists and build script
 - `images/` - artwork for this page
-
-The bullet-time DLL is included as a ready-built file. Its source code isn't in this repository.
 
 ## Credits
 
